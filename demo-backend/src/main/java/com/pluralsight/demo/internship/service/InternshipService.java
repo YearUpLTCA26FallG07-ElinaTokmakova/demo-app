@@ -27,6 +27,20 @@ public class InternshipService {
                 .collect(Collectors.toList());
     }
 
+    public List<Internship> getInternshipByLocations(String location) {
+        // Intentional flaw: filters out unpublished, might not be what we want
+        return internshipRepository.findAll().stream()
+                .filter(i -> i.getLocation().equalsIgnoreCase(location))
+                .collect(Collectors.toList());
+    }
+
+    public List<Internship> searchByCompany(String company) {
+        return internshipRepository.findAll().stream()
+                .filter(i -> i.getCompany().contains(company))
+                .filter(Internship::isPublished)
+                .collect(Collectors.toList());
+    }
+
     public Internship getInternshipById(Long id) {
         // Intentional flaw: throws RuntimeException instead of proper exception
         return internshipRepository.findById(id)

@@ -5,7 +5,11 @@ import com.pluralsight.demo.internship.repository.CandidateRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
+// Service is a business logic layer.
+// Decides how candidates are retrieved, filtered, and combined
+// Delegates data access to the repository.
 @Service
 public class CandidateService {
 
@@ -17,6 +21,14 @@ public class CandidateService {
 
     public List<Candidate> getAllCandidates() {
         return candidateRepository.findAll();
+    }
+
+    public List<Candidate> getCandidatesByFieldOfStudy(String fieldOfStudy) {
+        return candidateRepository.findAll().stream() // Get all candidates from the database
+                // .stream() lets us use java stream API to filter the list
+                .filter(c -> c.getFieldOfStudy() != null &&
+                        c.getFieldOfStudy().equalsIgnoreCase(fieldOfStudy))
+                .collect(Collectors.toList()); // Turns the filtered stream back into a list
     }
 
     public Candidate getCandidateById(Long id) {

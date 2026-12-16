@@ -2,6 +2,7 @@ package com.pluralsight.demo.internship.controller;
 
 import com.pluralsight.demo.internship.model.Internship;
 import com.pluralsight.demo.internship.service.InternshipService;
+import jakarta.persistence.criteria.CriteriaBuilder;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,9 +20,23 @@ public class InternshipController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Internship>> getAllInternships() {
-        List<Internship> internships = internshipService.getAllInternships();
+    public ResponseEntity<List<Internship>> getAllInternships(@RequestParam(required = false) String location) {
+        List<Internship> internships;
+
+        // Filter by location
+        if (location != null) {
+            internships = internshipService.getInternshipByLocations(location);
+        } else {
+            internships = internshipService.getAllInternships();
+        }
+
         return ResponseEntity.ok(internships);
+    }
+
+    @GetMapping("/search/company/{company}")
+    public ResponseEntity<List<Internship>> searchByCompany(String company) {
+        List<Internship> results = internshipService.searchByCompany(company);
+        return ResponseEntity.ok(results);
     }
 
     @GetMapping("/{id}")

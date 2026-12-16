@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// Controllers is an http/web layer. Handles incoming http requests, extracts query parameters
+// Doesn't contain business or filtering logic
 @RestController
 @RequestMapping("/api/candidates")
 @CrossOrigin(origins = "*")
@@ -20,8 +22,19 @@ public class CandidateController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Candidate>> getAllCandidates() {
-        List<Candidate> candidates = candidateService.getAllCandidates();
+    public ResponseEntity<List<Candidate>> getAllCandidates(
+            // Tells Spring to look for a query parameter called fieldOfStudy in the url, but not to throw an error if it's missing
+            @RequestParam(required = false) String fieldOfStudy) {
+
+        List<Candidate> candidates;
+
+        // Decide which service method to call
+        if(fieldOfStudy != null && !fieldOfStudy.isBlank()) {
+            candidates = candidateService.getCandidatesByFieldOfStudy(fieldOfStudy);
+        } else {
+            candidates = candidateService.getAllCandidates();
+        }
+
         return ResponseEntity.ok(candidates);
     }
 
