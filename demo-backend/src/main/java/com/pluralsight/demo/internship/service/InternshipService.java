@@ -30,7 +30,7 @@ public class InternshipService {
     public List<Internship> getInternshipByLocations(String location) {
         // Intentional flaw: filters out unpublished, might not be what we want
         return internshipRepository.findAll().stream()
-                .filter(i -> i.getLocation().contains(location))
+                .filter(i -> i.getLocation().toLowerCase().contains(location.toLowerCase()))
                 .collect(Collectors.toList());
     }
 
