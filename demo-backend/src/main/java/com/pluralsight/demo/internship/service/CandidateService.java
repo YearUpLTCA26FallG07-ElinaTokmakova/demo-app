@@ -27,7 +27,15 @@ public class CandidateService {
         return candidateRepository.findAll().stream() // Get all candidates from the database
                 // .stream() lets us use java stream API to filter the list
                 .filter(c -> c.getFieldOfStudy() != null &&
-                        c.getFieldOfStudy().equalsIgnoreCase(fieldOfStudy))
+                        c.getFieldOfStudy().contains(fieldOfStudy))
+                .collect(Collectors.toList()); // Turns the filtered stream back into a list
+    }
+
+    public List<Candidate> getCandidatesByName(String name) {
+        return candidateRepository.findAll().stream() // Get all candidates from the database
+                // .stream() lets us use java stream API to filter the list
+                .filter(c -> c.getName() != null &&
+                        c.getName().contains(name))
                 .collect(Collectors.toList()); // Turns the filtered stream back into a list
     }
 

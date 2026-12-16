@@ -24,13 +24,16 @@ public class CandidateController {
     @GetMapping
     public ResponseEntity<List<Candidate>> getAllCandidates(
             // Tells Spring to look for a query parameter called fieldOfStudy in the url, but not to throw an error if it's missing
-            @RequestParam(required = false) String fieldOfStudy) {
+            @RequestParam(required = false) String fieldOfStudy,
+            @RequestParam(required = false) String name) {
 
         List<Candidate> candidates;
 
         // Decide which service method to call
-        if(fieldOfStudy != null && !fieldOfStudy.isBlank()) {
+        if (fieldOfStudy != null && !fieldOfStudy.isBlank()) {
             candidates = candidateService.getCandidatesByFieldOfStudy(fieldOfStudy);
+        } else if (name != null && !name.isBlank()){
+            candidates = candidateService.getCandidatesByName(name);
         } else {
             candidates = candidateService.getAllCandidates();
         }
