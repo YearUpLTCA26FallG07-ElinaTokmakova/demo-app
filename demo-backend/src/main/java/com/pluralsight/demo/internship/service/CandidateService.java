@@ -20,17 +20,22 @@ public class CandidateService {
     @Value("${candidates.visible-by-default}")
     private boolean visibleByDefault;
 
-    public CandidateService(CandidateRepository candidateRepository) {
+    public CandidateService(CandidateRepository candidateRepository,
+                            @Value("${candidates.visible-by-default:false}") boolean visibleByDefault) {
         this.candidateRepository = candidateRepository;
+        this.visibleByDefault = visibleByDefault;
     }
 
     public List<Candidate> getAllCandidates() {
-        return candidateRepository.findAll();
+        return candidateRepository.findAll().stream()
+                .filter(Candidate::isVisible)
+                .collect(Collectors.toList());
     }
 
     public List<Candidate> getCandidatesByFieldOfStudy(String fieldOfStudy) {
         return candidateRepository.findAll().stream() // Get all candidates from the database
                 // .stream() lets us use java stream API to filter the list
+                .filter(Candidate::isVisible)
                 .filter(c -> c.getFieldOfStudy() != null &&
                         c.getFieldOfStudy().toLowerCase().contains(fieldOfStudy.toLowerCase()))
                 .collect(Collectors.toList()); // Turns the filtered stream back into a list
@@ -39,6 +44,7 @@ public class CandidateService {
     public List<Candidate> getCandidatesByName(String name) {
         return candidateRepository.findAll().stream() // Get all candidates from the database
                 // .stream() lets us use java stream API to filter the list
+                .filter(Candidate::isVisible)
                 .filter(c -> c.getName() != null &&
                         c.getName().toLowerCase().contains(name.toLowerCase()))
                 .collect(Collectors.toList()); // Turns the filtered stream back into a list
@@ -47,6 +53,7 @@ public class CandidateService {
     public List<Candidate> getCandidatesByEmail(String email) {
         return candidateRepository.findAll().stream() // Get all candidates from the database
                 // .stream() lets us use java stream API to filter the list
+                .filter(Candidate::isVisible)
                 .filter(c -> c.getEmail() != null &&
                         c.getEmail().toLowerCase().contains(email.toLowerCase()))
                 .collect(Collectors.toList()); // Turns the filtered stream back into a list

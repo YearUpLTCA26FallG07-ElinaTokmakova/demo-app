@@ -19,7 +19,7 @@ public class Candidate {
     private String fieldOfStudy;
 
     private LocalDateTime registeredAt;
-    private boolean visible;
+    private boolean visible = false;
 
     // Constructors
     public Candidate() {
