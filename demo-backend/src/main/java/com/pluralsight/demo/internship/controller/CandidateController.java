@@ -54,6 +54,13 @@ public class CandidateController {
         return ResponseEntity.ok(results);
     }
 
+    @GetMapping("/search/email/{email}")
+    public ResponseEntity<List<Candidate>> searchByEmail(@PathVariable String email) {
+        // Call the service and return the result
+        List<Candidate> results = candidateService.getCandidatesByEmail(email);
+        return ResponseEntity.ok(results);
+    }
+
     @PostMapping
     public ResponseEntity<Candidate> createCandidate(@RequestBody Candidate candidate) {
         // Same flaw: returns 200 instead of 201

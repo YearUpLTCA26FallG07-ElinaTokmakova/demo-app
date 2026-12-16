@@ -39,6 +39,14 @@ public class CandidateService {
                 .collect(Collectors.toList()); // Turns the filtered stream back into a list
     }
 
+    public List<Candidate> getCandidatesByEmail(String email) {
+        return candidateRepository.findAll().stream() // Get all candidates from the database
+                // .stream() lets us use java stream API to filter the list
+                .filter(c -> c.getEmail() != null &&
+                        c.getEmail().toLowerCase().contains(email.toLowerCase()))
+                .collect(Collectors.toList()); // Turns the filtered stream back into a list
+    }
+
     public Candidate getCandidateById(Long id) {
         // Same flaw as InternshipService for consistency
         return candidateRepository.findById(id)
