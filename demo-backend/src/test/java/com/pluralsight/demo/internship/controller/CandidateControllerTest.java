@@ -12,6 +12,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -54,7 +55,26 @@ class CandidateControllerTest {
                 .andExpect(jsonPath("$.length()").value(1));  // 1 item
     }
 
-    // void getAllCandidates_shouldReturnEmptyListWhenNoVisibleCandidatesExist() throws Exception
+    @Test
+    void getAllCandidates_shouldReturnEmptyListWhenNoVisibleCandidatesExist() throws Exception {
+        // ARRANGE: Set up test data
+        Candidate candidate1 = new Candidate("Jason", "jason@gmail.com", "Computer Science");
+        candidate1.setVisible(false);
+
+        Candidate candidate2 = new Candidate("Kate", "kate@gmail.com", "Data Science");
+        candidate2.setVisible(false);
+
+        List<Candidate> candidates = Arrays.asList(candidate1, candidate2);
+
+        // Tell mock service what to return
+        when(candidateService.getAllCandidates()).thenReturn(Collections.emptyList());
+
+        // ACT & ASSERT: Make request and verify response
+        mockMvc.perform(get("/api/candidates")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())  // 200 OK
+                .andExpect(jsonPath("$.length()").value(0));  // no items
+    }
 
     // void createCandidate_shouldReturnCreatedCandidate() throws Exception
 
